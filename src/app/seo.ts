@@ -42,21 +42,28 @@ export const baseMetadata: Metadata = {
   },
 };
 
+const rootPath = () => (isIndexableBuild ? `${basePath}/` : '/');
+
+const languageAlternates = () => ({
+  ...Object.fromEntries(locales.map((locale) => [locale, localizedPath(locale)])),
+  'x-default': rootPath(),
+});
+
+// The language-neutral entry page is its own canonical, not a copy of one locale.
+export const rootMetadata: Metadata = {
+  ...baseMetadata,
+  alternates: { canonical: rootPath(), languages: languageAlternates() },
+};
+
 export function localizedMetadata(locale: Locale): Metadata {
   const canonical = localizedPath(locale);
-  const languages = Object.fromEntries(
-    locales.map((availableLocale) => [availableLocale, localizedPath(availableLocale)]),
-  );
 
   return {
     title: messages[locale].pageTitle,
     description: messages[locale].description,
     alternates: {
       canonical,
-      languages: {
-        ...languages,
-        'x-default': isIndexableBuild ? `${basePath}/` : '/',
-      },
+      languages: languageAlternates(),
     },
     openGraph: {
       type: 'website',

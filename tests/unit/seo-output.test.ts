@@ -49,4 +49,25 @@ describe('SEO build output', () => {
     )).toBe(true);
     expect(robots().sitemap).toBe('https://example.test/prototype/sitemap.xml');
   });
+
+  it('makes the language-neutral entry page its own canonical', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.test');
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/prototype');
+    vi.stubEnv('NEXT_PUBLIC_ROBOTS_INDEX', 'true');
+    vi.resetModules();
+
+    const { rootMetadata, localizedMetadata } = await import('@/app/seo');
+    const languages = {
+      ...Object.fromEntries(locales.map((locale) => [locale, `/prototype/${locale}/`])),
+      'x-default': '/prototype/',
+    };
+
+    expect(rootMetadata.alternates).toEqual({ canonical: '/prototype/', languages });
+    for (const locale of locales) {
+      expect(localizedMetadata(locale).alternates).toEqual({
+        canonical: `/prototype/${locale}/`,
+        languages,
+      });
+    }
+  });
 });
