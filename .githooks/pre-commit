@@ -3,6 +3,7 @@ set -eu
 
 repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root"
+. ./.githooks/use-node.sh
 
 printf '%s\n' 'Running pre-commit checks: lint, types, unit tests, and staged whitespace.'
 git diff --cached --check
