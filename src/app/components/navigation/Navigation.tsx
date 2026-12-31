@@ -14,7 +14,7 @@ export function Navigation({
       <a href="https://github.com/akiakiakiakiaki" target="_blank" rel="noreferrer">
         {githubLabel} <span aria-hidden="true">↗</span>
       </a>
-      <a href={`mailto:${['buenas', 'michael-lg.com'].join('@')}`}>
+      <a href={`mailto:${['buenas', 'michael-ilg.com'].join('@')}`}>
         {contactLabel} <span aria-hidden="true">↗</span>
       </a>
     </nav>
