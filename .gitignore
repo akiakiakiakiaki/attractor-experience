@@ -4,6 +4,7 @@
 # Next.js build output and static export
 /.next/
 /out/
+/out-prototype/
 
 # Tooling caches and generated reports
 /.turbo/

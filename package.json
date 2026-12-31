@@ -6,7 +6,7 @@
     "prepare": "node scripts/enable-git-hooks.mjs",
     "dev": "next dev",
     "build": "node scripts/build.mjs .env.production",
-    "build:prototype": "node scripts/build.mjs .env.prototype",
+    "build:prototype": "node scripts/build.mjs .env.prototype out-prototype",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit --incremental false",
     "test": "vitest",

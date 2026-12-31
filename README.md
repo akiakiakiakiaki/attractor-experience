@@ -40,14 +40,14 @@ npm run dev
 
 ## Static builds
 
-Both build commands create a static export in `out/`:
+The production build creates a static export in `out/`, the prototype build in `out-prototype/`:
 
 ```sh
 npm run build             # Production paths at the site root
 npm run build:prototype   # Asset and route paths under /prototype
 ```
 
-The commands load `.env.production` and `.env.prototype` respectively. Upload the contents of `out/` to the matching web-server directory.
+The commands load `.env.production` and `.env.prototype` respectively. Upload the contents of the matching output folder to its web-server directory.
 
 ## Checks and profiling
 
